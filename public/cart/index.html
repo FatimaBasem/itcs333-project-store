@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; } /* hidden until showBanner() shows it */
+    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+    table { border-collapse: collapse; width: 100%; } /* single borders between cells */
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    input[type="number"] { width: 70px; }
+  </style>
+  <script defer src="../app.js"></script> <!-- shared helpers: apiFetch, showBanner, escapeHtml -->
+  <script defer src="cart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav id="nav">
+      <a href="../index.html">Products</a> | <a href="index.html">My Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div> <!-- showBanner() writes here -->
+
+    <div id="cart-message"></div> <!-- showMessage() writes here -->
+
+    <section id="app">
+      <h2>My Cart</h2>
+
+      <div class="card">
+        <h3>Add to cart</h3>
+        <form id="addForm"> <!-- cart.js listens to this form -->
+          <input type="number" id="product_id" placeholder="Product ID" min="1" required>
+          <input type="number" id="qty" placeholder="Qty" min="1" value="1" required>
+          <button type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Items</h3>
+        <div id="cart-list">Loading cart...</div> <!-- cart.js puts the table here -->
+        <p id="cart-total"></p> <!-- cart.js puts the total here -->
+      </div>
+    </section>
+  </main>
+</body>
+</html>
