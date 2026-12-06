@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    .controls { display: flex; gap: 8px; margin: 12px 0 20px; }
+    .controls input { flex: 1; padding: 6px; }
+    .controls select, .controls button { padding: 6px 10px; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Step 1: page structure -->
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav><a href="/">Home</a> | Catalog</nav>
+  </header>
+
+  <main>
+    <!-- same id as the shared shell, so showBanner() from app.js works here too -->
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <h2>Catalog</h2>
+
+    <!-- Step 2: category filter + search box -->
+    <div class="controls">
+      <select id="category-filter">
+        <option value="">All categories</option>
+      </select>
+      <input id="search-box" type="search" placeholder="Search products...">
+      <button id="search-btn" type="button">Search</button>
+    </div>
+
+    <!-- I use a different id than product-list on purpose, because app.js fills product-list itself -->
+    <div id="catalog-list" class="products"></div>
+  </main>
+
+  <!-- shared helpers (apiFetch, escapeHtml, showBanner) then my own script -->
+  <script src="/app.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>
