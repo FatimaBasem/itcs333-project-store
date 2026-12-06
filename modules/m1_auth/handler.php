@@ -13,22 +13,19 @@ switch (true) {
         $password = (string) ($input['password'] ?? '');
         $is_admin = empty($input['is_admin']) ? 0 : 1;
 
-        
         $fields = [];
-        if (empty($username)) { $fields['username'] = 'required'; }
-        if (empty($password)) { $fields['password'] = 'required'; }
+        if ($username === '') { $fields['username'] = 'required'; }   // تعديل 1
+        if ($password === '') { $fields['password'] = 'required'; }   // تعديل 1
         if (!empty($fields)) {
             send_error(422, 'VALIDATION', ['fields' => $fields]);
         }
 
-        
         $stmt = $pdo->prepare("SELECT id FROM users WHERE username = ?");
         $stmt->execute([$username]);
         if ($stmt->fetch(PDO::FETCH_ASSOC)) {
             send_error(409, 'USERNAME_TAKEN');
         }
 
-        
         $id = db_insert_and_get_id($pdo, 'users', [
             'username'      => $username,
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
@@ -39,7 +36,7 @@ switch (true) {
 
     case $method === 'POST' && $rest === '/login':
         $input    = json_body();
-        $username = (string) ($input['username'] ?? '');
+        $username = trim((string) ($input['username'] ?? ''));        // تعديل 2
         $password = (string) ($input['password'] ?? '');
 
         $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ?");

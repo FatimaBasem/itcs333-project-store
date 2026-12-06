@@ -12,7 +12,7 @@
 ## Weekly contribution log (optional)
 | Week | Student | What I did (module, files, PRs) |
 |---|---|---|
-| 4 | Fatima Basem | m1_auth: modules/m1_auth/handler.php (register, login, logout, me); contract tests pass |
+| 4 | Fatima Basem | m1_auth: modules/m1_auth/handler.php (register, login, logout, me); public/auth/(register.html, login.html, auth.js); contract tests pass |
 | 6 |  |  |
 | 10 |  |  |
 | 13 |  |  |
