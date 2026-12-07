@@ -60,6 +60,22 @@ function m5_validate_product(array $body): array
     return $fields;
 }
 
+
+// Record admin activities
+function m5_log_action(PDO $pdo, int $admin_id, string $action): void
+{
+    $stmt = $pdo->prepare(
+        'INSERT INTO admin_log (admin_id, action, created_at)
+         VALUES (?, ?, ?)'
+    );
+
+    $stmt->execute([
+        $admin_id,
+        $action,
+        gmdate('Y-m-d\TH:i:s\Z')
+    ]);
+}
+
 $method = http_method();
 
 if ($method === 'POST' && $rest === '/products') {
@@ -79,9 +95,21 @@ if ($method === 'POST' && $rest === '/products') {
         'stock' => (int) ($body['stock'] ?? 0)
     ];
 
-    // Insert the product into the database
-    $id = db_insert_and_get_id($pdo, 'products', $product);
+    // Insert the product and record the admin action
+    $pdo->beginTransaction();
 
+    try {
+        $id = db_insert_and_get_id($pdo, 'products', $product);
+
+        m5_log_action($pdo, $user_id, 'create_product:' . $id);
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
     // Return the created product
     $product['id'] = $id;
 
@@ -115,21 +143,33 @@ if ($method === 'PUT' &&
         ]);
     }
 
-    // Update the product
-    $stmt = $pdo->prepare(
-        'UPDATE products
-         SET category_id = ?, name = ?, price = ?, stock = ?
-         WHERE id = ?'
-    );
+       // Update the product and record the admin action
+    $pdo->beginTransaction();
 
-    $stmt->execute([
-        (int) $body['category_id'],
-        trim($body['name']),
-        (float) $body['price'],
-        (int) ($body['stock'] ?? 0),
-        $id
-    ]);
+    try {
+        $stmt = $pdo->prepare(
+            'UPDATE products
+             SET category_id = ?, name = ?, price = ?, stock = ?
+             WHERE id = ?'
+        );
 
+        $stmt->execute([
+            (int) $body['category_id'],
+            trim($body['name']),
+            (float) $body['price'],
+            (int) ($body['stock'] ?? 0),
+            $id
+        ]);
+
+        m5_log_action($pdo, $user_id, 'update_product:' . $id);
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
     // Retrieve the updated product
     $stmt = $pdo->prepare(
         'SELECT * FROM products WHERE id = ?'
@@ -153,16 +193,30 @@ if ($method === 'DELETE' &&
 
     $id = (int) $matches[1];
 
-    // Delete the product from the database
-    $stmt = $pdo->prepare(
-        'DELETE FROM products WHERE id = ?'
-    );
+        // Delete the product and record the admin action
+    $pdo->beginTransaction();
 
-    $stmt->execute([$id]);
+    try {
+        $stmt = $pdo->prepare(
+            'DELETE FROM products WHERE id = ?'
+        );
 
-    // Check if a product was deleted
-    if ($stmt->rowCount() === 0) {
-        send_error(404, 'NOT_FOUND');
+        $stmt->execute([$id]);
+
+        // Check if a product was deleted
+        if ($stmt->rowCount() === 0) {
+            $pdo->rollBack();
+            send_error(404, 'NOT_FOUND');
+        }
+
+        m5_log_action($pdo, $user_id, 'delete_product:' . $id);
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
     }
 
     // Return success response
