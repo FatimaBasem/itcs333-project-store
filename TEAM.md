@@ -7,7 +7,7 @@
 | 202308475| Hawra Alawi| m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 202404449 |Eman Khalil | m4_orders |
-| 20XXXXXX |  | m5_admin |
+| 202306071 | Dalal Hameed Rezq  | m5_admin |
 
 ## Weekly contribution log (optional)
 | Week | Student | What I did (module, files, PRs) |
