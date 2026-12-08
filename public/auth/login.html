@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
 </head>
+
 <body>
   <div id="error-banner" style="display:none; background:#fdd; padding:8px;"></div>
 
   <h1>Login</h1>
   <form id="login-form">
-    <p><label for="username">Username</label><br>
-       <input type="text" id="username" required></p>
-    <p><label for="password">Password</label><br>
-       <input type="password" id="password" required></p>
+    <label for="username">Username</label><br/>
+    <input type="text" id="username" required><br/>
+    <label for="password">Password</label><br/>
+    <input type="password" id="password" required><br/>
     <button type="submit">Login</button>
   </form>
 
@@ -23,4 +25,5 @@
   <script src="/app.js"></script>
   <script src="auth.js"></script>
 </body>
+
 </html>
