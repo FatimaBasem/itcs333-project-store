@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 16px; background: #f8f9fa; color: #222; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    #error-banner { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; display: none; background: #fdecea; color: #8a1c1c; border: 1px solid #f5c2c7; }
+    .status-msg { margin-top: 12px; font-weight: bold; color: #1b5e20; }
+    button { background: #0d6efd; color: #fff; border: none; padding: 12px 22px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+    button:disabled { background: #9bbcf2; cursor: not-allowed; }
+    .nav { display: flex; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; color: #0d6efd; font-weight: bold; }
+  </style>
+</head>
+<body data-page="checkout">
+  <div class="nav">
+    <a href="../index.html">Home</a>
+    <a href="../catalog/index.html">Catalog</a>
+    <a href="../cart/index.html">Cart</a>
+    <a href="./index.html">My Orders</a>
+  </div>
+
+  <h1>Checkout</h1>
+
+  <div id="error-banner" role="alert"></div>
+
+  <div class="card">
+    <p>Click the button below to convert your current cart items into an order, update stock, and clear your cart.</p>
+    <button id="place-order-btn" type="button">Place order</button>
+    <div id="checkout-status" class="status-msg"></div>
+  </div>
+
+  <script src="../app.js"></script>
+  <script src="./orders.js"></script>
+</body>
+</html>

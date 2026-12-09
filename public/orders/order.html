@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Details</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 820px; margin: 30px auto; padding: 0 16px; background: #f8f9fa; color: #222; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+    #error-banner { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; display: none; background: #fdecea; color: #8a1c1c; border: 1px solid #f5c2c7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+    .meta p { margin: 6px 0; }
+    .nav { display: flex; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; color: #0d6efd; font-weight: bold; }
+  </style>
+</head>
+<body data-page="order-detail">
+  <div class="nav">
+    <a href="../index.html">Home</a>
+    <a href="../catalog/index.html">Catalog</a>
+    <a href="../cart/index.html">Cart</a>
+    <a href="./index.html">My Orders</a>
+  </div>
+
+  <h1>Order Details</h1>
+
+  <div id="error-banner" role="alert"></div>
+
+  <div class="card">
+    <div id="order-detail-container">Loading order details...</div>
+  </div>
+
+  <script src="../app.js"></script>
+  <script src="./orders.js"></script>
+</body>
+</html>
