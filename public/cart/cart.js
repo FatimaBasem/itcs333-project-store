@@ -130,7 +130,7 @@ async function checkout() { // turns the cart into an order (module 4)
 
   if (response.status === 201) { // the order was placed
     const result = await response.json(); // read the order
-    showMessage('Order #' + result.id + ' placed! Total: ' + Number(result.total).toFixed(2) + ' BD', true);
+    showMessage('Order #' + result.id + ' placed! Total: ' + Number(result.total).toFixed(2) + ' $', true);
   } else {
     showMessage('Checkout failed. Please try again.');
   }
