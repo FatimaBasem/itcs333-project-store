@@ -101,11 +101,23 @@ try { // catch any database error
                 send_error(404, 'PRODUCT_NOT_FOUND'); // stop here
             }
 
-            $lineId = db_insert_and_get_id($conn, 'cart_items', [
-                'user_id'    => $userId, // owner of the line
-                'product_id' => $productId, // the product
-                'qty'        => $qty, // the quantity
-            ]); // insert a new line and get its id
+            $stmt = $conn->prepare("SELECT id, qty FROM cart_items WHERE user_id = ? AND product_id = ?"); // is this product already in my cart?
+            $stmt->execute([$userId, $productId]); // fill the ? with user id and product id
+            $existing = $stmt->fetch(PDO::FETCH_ASSOC); // the existing line, or false
+
+            if ($existing) { // product already in the cart
+                $lineId = (int) $existing['id']; // keep the same line id
+                $qty    = (int) $existing['qty'] + $qty; // add the new qty to the old qty
+
+                $stmt = $conn->prepare("UPDATE cart_items SET qty = ? WHERE id = ? AND user_id = ?"); // update only this line
+                $stmt->execute([$qty, $lineId, $userId]); // fill the ? with new qty, line id and user id
+            } else { // product not in the cart yet
+                $lineId = db_insert_and_get_id($conn, 'cart_items', [
+                    'user_id'    => $userId, // owner of the line
+                    'product_id' => $productId, // the product
+                    'qty'        => $qty, // the quantity
+                ]); // insert a new line and get its id
+            }
 
             send_json(201, cart_line([
                 'id'         => $lineId, // line id
@@ -149,6 +161,5 @@ try { // catch any database error
             send_error(404, 'NOT_FOUND'); // unknown route
     }
 } catch (PDOException $e) { // database error
-    send_error(500, 'SERVER_ERROR', ['message' => $e->getMessage()]); // send the error as JSON
+    send_error(500, 'SERVER_ERROR'); // send the error
 }
-
