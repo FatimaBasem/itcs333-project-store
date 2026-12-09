@@ -113,9 +113,14 @@ async function updateQty(e) { // changes the quantity of one line
 
 async function removeLine(e) { // removes one line from the cart
   const id = e.target.dataset.id; // the line id from the button's data-id
-  if (!confirm('Remove this item from your cart?')) return; // ask first, stop if the user says no
+  if (e.target.dataset.confirm !== 'yes') { // first click: ask on the button itself
+    e.target.dataset.confirm = 'yes'; // remember that the user clicked once
+    e.target.textContent = 'Sure?'; // change the button text
+    return; // stop here, wait for the second click
+  }
 
   const response = await apiFetch(API_BASE + '/' + id, { method: 'DELETE' }); // DELETE /api/cart/{id}
+
   if (!response) return; // service down, banner already shown
 
   if (response.status === 200) showMessage('Item removed.', true);
