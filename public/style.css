@@ -1,0 +1,324 @@
+/* ==========================================================
+   Campus Marketplace — shared stylesheet for every page
+   Link it in <head>:
+     public/index.html          -> <link rel="stylesheet" href="style.css">
+     pages inside a folder      -> <link rel="stylesheet" href="../style.css">
+   ========================================================== */
+
+/* ---------- Colour palette ---------- */
+:root {
+  --dark:   #3F2E2E;  /* header, main text */
+  --rose:   #A26769;  /* buttons, headings, links */
+  --blush:  #D5B9B2;  /* borders, hover */
+  --cream:  #ECE2D0;  /* page background */
+  --sage:   #A5A58D;  /* secondary / disabled */
+  --white:  #FBF8F3;  /* cards, inputs */
+
+  /* messages stay normal red / green */
+  --error-bg:     #fdecea;
+  --error-text:   #b71c1c;
+  --error-border: #f5c6c0;
+  --ok-bg:        #e8f5e9;
+  --ok-text:      #1b5e20;
+  --ok-border:    #c8e6c9;
+
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Page ---------- */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+h1, h2, h3 { margin-top: 0; }
+h2 { color: var(--rose); }
+h3 { color: var(--dark); }
+
+a { color: var(--rose); }
+a:hover { color: var(--dark); }
+
+/* ---------- Header + navigation ---------- */
+header {
+  background: var(--dark);
+  color: var(--cream);
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 4px solid var(--rose);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+
+nav, .nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--sage);          /* colour of the | separators */
+}
+
+nav a, .nav a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+nav a:hover, .nav a:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+nav button, .nav button {        /* Logout button inside the menu */
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--blush);
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+nav button:hover, .nav button:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+/* ---------- Cards and product grid ---------- */
+.card, section.card {
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.products, #product-list, #catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.products .card, #product-list .card, #catalog-list .card { margin-bottom: 0; }
+
+.summary {                      /* admin stats boxes */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.summary .card p {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--rose);
+  margin: 0;
+}
+
+.meta { color: var(--dark); opacity: 0.85; }
+
+.controls {                     /* catalog search + filter row */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+section { margin-bottom: 28px; }
+
+/* ---------- Pages without <header>/<main> (menu is <div class="nav">) ---------- */
+body > .nav {
+  background: var(--dark);
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--rose);
+}
+
+body > :not(header):not(.nav):not(main):not(footer):not(script) {
+  max-width: 952px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > h1 { margin-top: 28px; color: var(--rose); }
+body > .card:last-of-type, body > section:last-of-type { margin-bottom: 48px; }
+
+@media (max-width: 1000px) {
+  body > :not(header):not(.nav):not(main):not(footer):not(script) {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}
+
+/* ---------- Forms ---------- */
+form { margin: 0; }
+
+form input, form select, form textarea {   /* one field per line inside forms */
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+
+form button { margin-top: 14px; margin-right: 6px; }
+
+fieldset {
+  border: 1px solid var(--blush);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 4px;
+}
+
+input, select, textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--sage);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--dark);
+  max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(162, 103, 105, 0.25);
+}
+
+input[type="number"] { width: 90px; }
+
+/* ---------- Buttons ---------- */
+button, .btn-link {
+  font: inherit;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .btn-link:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+button:disabled {
+  background: var(--sage);
+  cursor: not-allowed;
+}
+
+/* small / secondary buttons in tables */
+.update-btn, #cancel-edit {
+  background: var(--sage);
+}
+
+.remove-btn, .delete-btn {
+  background: transparent;
+  color: var(--dark);
+  border: 1px solid var(--dark);
+}
+
+.remove-btn:hover, .delete-btn:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+td button { padding: 5px 10px; font-size: 0.9rem; margin: 2px; }
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--blush);
+}
+
+th {
+  background: var(--rose);
+  color: var(--white);
+  font-weight: bold;
+}
+
+tbody tr:hover { background: var(--cream); }
+
+/* ---------- Messages (normal red / green) ---------- */
+.error-banner, #error-banner {
+  display: none;                /* app.js shows it when needed */
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.msg {                          /* cart success box */
+  display: none;                /* cart.js shows it when needed */
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.success { color: var(--ok-text); }
+.error   { color: var(--error-text); }
+
+#status-message, .status-msg {  /* admin + checkout status line */
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--white);
+  border: 1px solid var(--blush);
+}
+
+#status-message.success { background: var(--ok-bg); border-color: var(--ok-border); }
+#status-message.error   { background: var(--error-bg); border-color: var(--error-border); }
+.status-msg:empty { display: none; }
+
+#message:empty, #cart-message:empty { display: none; }
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  color: var(--sage);
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; }
+  main { padding: 16px; }
+  th, td { padding: 8px; font-size: 0.9rem; }
+}
