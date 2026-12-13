@@ -193,16 +193,27 @@ if ($method === 'DELETE' &&
 
     $id = (int) $matches[1];
 
-        // Delete the product and record the admin action
+    // Delete the product and record the admin action
     $pdo->beginTransaction();
 
     try {
         $stmt = $pdo->prepare(
-            'DELETE FROM products WHERE id = ?'
-        );
+            'DELETE FROM products WHERE id = ?');
 
-        $stmt->execute([$id]);
+        try {
+            $stmt->execute([$id]);
+        } catch (PDOException $e) {
+            $sqlState = (string) $e->getCode();
 
+            if ($sqlState === '23503' ||
+                ($sqlState === '23000' &&
+                stripos($e->getMessage(), 'foreign key constraint') !== false)) {
+
+                $pdo->rollBack();
+                send_error(409, 'PRODUCT_IN_USE');
+       }
+            throw $e;
+       }
         // Check if a product was deleted
         if ($stmt->rowCount() === 0) {
             $pdo->rollBack();

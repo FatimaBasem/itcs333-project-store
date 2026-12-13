@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Campus Marketplace</title>
 
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="../style.css">
     <script src="../app.js" defer></script>
+    <script src="../auth/logout.js" defer></script>
     <script src="admin.js" defer></script>
 </head>
 
@@ -14,9 +16,15 @@
 
     <header>
         <h1>Campus Marketplace</h1>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/auth/login.html">Login</a>
+        <nav id="nav">
+            <a href="../index.html">Home</a> |
+            <a href="../catalog/index.html">Products</a> |
+            <a href="../cart/index.html">Cart</a> |
+            <a href="../orders/index.html">My Orders</a> |
+            <a href="../auth/login.html">Login</a> |
+            <a href="../auth/register.html">Register</a> |
+            <a href="../admin/index.html">Admin</a> |
+            <button id="logout-btn" type="button">Logout</button>
         </nav>
     </header>
 
@@ -27,7 +35,7 @@
         <p id="status-message" role="status">Admin access has not been checked yet.</p>
 
         <!-- Dashboard Summary -->
-        <section class="summary">
+        <section class="summary" hidden>
             <div class="card">
                 <h3>Total Products</h3>
                 <p id="total-products">--</p>
@@ -40,7 +48,7 @@
         </section>
 
         <!-- Product Form -->
-        <section>
+        <section class="card" hidden>
             <h2 id="form-title">Add Product</h2>
 
             <form id="product-form">
@@ -56,12 +64,10 @@
                     </select>
 
                     <label for="price">Price ($)</label>
-                    <input type="number" id="price"
-                           min="0" step="0.01" required>
+                    <input type="number" id="price" min="0" step="0.01" required>
 
                     <label for="stock">Stock</label>
-                    <input type="number" id="stock"
-                           min="0" step="1" value="0">
+                    <input type="number" id="stock" min="0" step="1" value="0">
 
                     <button type="submit" id="save-product">
                         Save Product
@@ -75,7 +81,7 @@
         </section>
 
         <!-- Product Management -->
-        <section>
+        <section class="card" hidden>
             <h2>Product Management</h2>
 
             <table>
@@ -95,7 +101,7 @@
         </section>
 
         <!-- Sales Report -->
-        <section>
+        <section class="card" hidden>
             <h2>Sales Report</h2>
 
             <button type="button" id="refresh-sales" disabled>
@@ -122,4 +128,5 @@
     </footer>
 
 </body>
+
 </html>

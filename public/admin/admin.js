@@ -39,6 +39,12 @@ async function initAdmin() {
 
     adminMessage('Welcome, ' + user.username, 'success');
 
+    const sections = document.querySelectorAll('main section');
+
+    for (const section of sections) {
+        section.hidden = false;
+    }
+
 
     if (await loadAdminCatalog()) {
 
@@ -264,8 +270,28 @@ async function deleteAdminProduct(id) {
         return;
     }
 
+    if (res.status === 409) {
+        adminMessage(
+            'This product is in orders or carts and cannot be deleted.',
+            'error'
+        );
+        return;
+    }
+
     if (!res.ok) {
         adminMessage('Could not delete product.', 'error');
+        return;
+    }
+
+    try {
+        const body = await res.json();
+
+        if (body.deleted !== true) {
+            adminMessage('Could not delete product.', 'error');
+            return;
+        }
+    } catch (error) {
+        adminMessage('Could not confirm deletion.', 'error');
         return;
     }
 

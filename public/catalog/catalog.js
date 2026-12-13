@@ -62,10 +62,74 @@ async function loadCatalog() {
     `<div class="card">
        <h3>${escapeHtml(p.name)}</h3>
        <p>Price: $${Number(p.price).toFixed(2)}</p>
+
        <p>In stock: ${p.stock}</p>
-       <a href="product.html?id=${p.id}">View details</a>
+       <p>
+        <a href="product.html?id=${p.id}">View details</a>
+       </p>
+
+       <button type="button" class="quick-add-btn"
+               data-id="${Number(p.id)}"
+               ${Number(p.stock) <= 0 ? 'disabled' : ''}>
+         Add to cart
+       </button>
+
+       <p class="quick-add-message" role="status"></p>
+
      </div>`
   ).join('');
+
+
+  list.querySelectorAll('.quick-add-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      addToCartFromCatalog(button);
+    });
+  });
+}
+
+// Add one product directly from the catalog
+async function addToCartFromCatalog(button) {
+  const productId = Number(button.dataset.id);
+  const message = button.parentElement.querySelector('.quick-add-message');
+
+  button.disabled = true;
+  message.textContent = '';
+
+  const res = await apiFetch('/api/cart', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      product_id: productId,
+      qty: 1
+    })
+  });
+
+  button.disabled = false;
+
+  if (!res) {
+    message.textContent = 'Could not confirm addition. Check your cart.';
+    message.className = 'quick-add-message error';
+    return;
+  }
+
+  if (res.status === 201) {
+    message.textContent = 'Product added to cart successfully.';
+    message.className = 'quick-add-message success';
+  } else if (res.status === 401) {
+    message.textContent = 'Please log in first.';
+    message.className = 'quick-add-message error';
+  } else if (res.status === 404) {
+    message.textContent = 'Product not found.';
+    message.className = 'quick-add-message error';
+  } else if (res.status === 422) {
+    message.textContent = 'Cannot add this quantity to the cart.';
+    message.className = 'quick-add-message error';
+  } else {
+    message.textContent = 'Could not add product to cart.';
+    message.className = 'quick-add-message error';
+  }
 }
 
 // Step 2.4: reload the products when the user changes something
