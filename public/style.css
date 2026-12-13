@@ -322,3 +322,7 @@ footer {
   main { padding: 16px; }
   th, td { padding: 8px; font-size: 0.9rem; }
 }
+
+.summary[hidden] {
+  display: none;
+}
