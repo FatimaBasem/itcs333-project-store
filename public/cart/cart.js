@@ -75,22 +75,6 @@ async function fetchAndDisplayCart() { // gets the cart and shows it in the tabl
   checkoutBtn.disabled = false; // cart has items, allow checkout
 }
 
-async function addToCart(productId, qty = 1) { // adds a product (call it from the catalog page's "Add to cart" button)
-  const response = await apiFetch(API_BASE, {
-    method: 'POST', // POST /api/cart
-    headers: { 'Content-Type': 'application/json' }, // we send JSON
-    body: JSON.stringify({ product_id: parseInt(productId), qty: parseInt(qty) }) // the data as JSON
-  });
-  if (!response) return; // service down, banner already shown
-
-  if (response.status === 201) { // the item was added
-    showMessage('Item added to cart!', true);
-    if (document.getElementById('cart-body')) fetchAndDisplayCart(); // refresh the table if we are on the cart page
-  } else {
-    showMessage('Could not add the item.');
-  }
-}
-
 async function updateQty(e) { // changes the quantity of one line
   const id = e.target.dataset.id; // the line id from the button's data-id
   const qty = parseInt(e.target.closest('tr').querySelector('input').value); // the qty box in the same row
