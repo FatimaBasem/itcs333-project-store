@@ -8,14 +8,13 @@ $conn  = db(); // PDO connection from src/db.php
 $input = json_body(); // JSON body sent by fetch(), as an array
 
 $id = null; // cart line id, stays null if the URL has no id
-$idPart = ltrim($rest, '/'); // "/5" becomes "5"
-if ($idPart !== '' && is_numeric($idPart) && (int) $idPart > 0) { // check the id is a positive number
-    $id = (int) $idPart; // convert "5" to 5
+if (preg_match('#^/(\d+)$#', $rest, $m)) { // URL must be exactly "/" + digits, e.g. "/5"
+    $id = param_id($m[1]); // positive int or null (helper from src/http.php)
 }
 
 function cart_require_login(): int // returns the logged-in user id
 {
-    if (!isset($_SESSION['user_id']) || empty($_SESSION['user_id'])) { // check the user is logged in
+    if (empty($_SESSION['user_id'])) { // check the user is logged in
         send_error(401, 'AUTH_REQUIRED'); // not logged in, stop here
     }
     return (int) $_SESSION['user_id']; // user id saved by the login module
